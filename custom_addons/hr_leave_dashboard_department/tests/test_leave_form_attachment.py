@@ -58,16 +58,13 @@ class TestLeaveFormAttachment(TransactionCase):
             "don xin nghi phep",
         )
 
-    def test_submit_requires_named_leave_form_attachment(self):
+    def test_submit_accepts_attachment_with_any_name(self):
         leave_model = self.env["hr.leave"].with_context(leave_fast_create=True)
         leave = leave_model.create(self._base_vals())
-        wrong_attachment = self._create_attachment("scan_khac.pdf")
+        attachment = self._create_attachment("Nguyen Van A - nghi phep.docx")
 
-        with self.assertRaises(ValidationError):
-            leave.write({"supported_attachment_ids": [(4, wrong_attachment.id)]})
-
-        valid_attachment = self._create_attachment("Đơn xin nghỉ phép.pdf")
-        leave.write({"supported_attachment_ids": [(4, valid_attachment.id)]})
+        leave.write({"supported_attachment_ids": [(4, attachment.id)]})
+        self.assertIn(attachment, leave.supported_attachment_ids)
 
     def test_submit_blocks_when_attachment_missing(self):
         leave_model = self.env["hr.leave"].with_context(leave_fast_create=True)

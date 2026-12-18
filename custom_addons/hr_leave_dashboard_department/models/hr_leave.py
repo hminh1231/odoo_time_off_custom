@@ -6,9 +6,6 @@ import unicodedata
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import ValidationError
 
-_REQUIRED_LEAVE_FORM_BASENAME = "don xin nghi phep"
-
-
 def _normalize_attachment_basename(name):
     base = (name or "").strip()
     if "." in base:
@@ -130,20 +127,19 @@ class HrLeave(models.Model):
             if attachment_ids:
                 attachments.write({"res_model": "hr.leave", "res_id": leave.id})
             # Popup often keeps a visible orphan (res_id=0) that is not in vals.
+            # Any file name is accepted, so adopt the user's most recent upload.
             if not leave._leave_form_attachment_basenames(vals):
-                orphans = Attachment.search(
+                orphan = Attachment.search(
                     [
                         ("res_model", "=", "hr.leave"),
                         ("res_id", "in", [0, False]),
                         ("create_uid", "=", self.env.uid),
                     ],
                     order="id desc",
-                    limit=30,
+                    limit=1,
                 )
-                for orphan in orphans:
-                    if _normalize_attachment_basename(orphan.name) == _REQUIRED_LEAVE_FORM_BASENAME:
-                        orphan.write({"res_model": "hr.leave", "res_id": leave.id})
-                        break
+                if orphan:
+                    orphan.write({"res_model": "hr.leave", "res_id": leave.id})
         self.invalidate_recordset(["attachment_ids", "supported_attachment_ids"])
 
     def _inverse_supported_attachment_ids(self):
@@ -213,22 +209,14 @@ class HrLeave(models.Model):
     def _validate_leave_form_attachment_required(self, vals_list=None):
         if self.env.context.get("leave_fast_create") or self.env.context.get("import_file"):
             return
-        required = _REQUIRED_LEAVE_FORM_BASENAME
         for idx, leave in enumerate(self):
             if leave.state != "confirm":
                 continue
             vals = vals_list[idx] if vals_list and idx < len(vals_list) else {}
-            basenames = leave._leave_form_attachment_basenames(vals)
-            if not basenames:
+            # Any file name is accepted; only require at least one attachment.
+            if not leave._leave_form_attachment_basenames(vals):
                 raise ValidationError(
                     _("Vui lòng đính kèm file Đơn xin nghỉ phép trước khi gửi đơn.")
-                )
-            if required not in basenames:
-                raise ValidationError(
-                    _(
-                        'Tệp đính kèm bắt buộc phải có tên "Đơn xin nghỉ phép" '
-                        "(ví dụ: Đơn xin nghỉ phép.docx)."
-                    )
                 )
 
     def _validate_leave_submit_requirements(self, vals_list=None):
