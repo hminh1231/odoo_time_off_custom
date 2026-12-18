@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Zalo relay (edit in Settings > Technical > System Parameters) -->
+    <data noupdate="1">
+        <record id="param_zalo_enabled" model="ir.config_parameter">
+            <field name="key">business_discuss_bots.zalo_enabled</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_zalo_url" model="ir.config_parameter">
+            <field name="key">business_discuss_bots.zalo_url</field>
+            <field name="value">http://127.0.0.1:8000/send</field>
+        </record>
+    </data>
+</odoo>

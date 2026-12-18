@@ -6,7 +6,7 @@ Bộ add-on cho **Odoo 19**. Toàn bộ module nằm trong thư mục **`custom_
 |--------|-------------------------|------------|
 | `hr_employee_multi_responsible` | HR Employee Multiple Responsibles | Nhiều HR responsible trên từng nhân viên (nền tảng cho luồng duyệt nghỉ). |
 | `hr_job_title_vn` | HR Job Title (Vietnamese selection) | Chức danh (job title) chọn sẵn theo nhãn thông dụng tại VN. |
-| `business_discuss_bots` | Business Discuss Bots | Bot Discuss cho thông báo / quy trình nội bộ (phụ thuộc `mail_bot`; được `time_off_extra_approval` dùng cho tin nhắn bot). |
+| `business_discuss_bots` | Business Discuss Bots | Bot Discuss cho thông báo / quy trình nội bộ (phụ thuộc `mail_bot`; được `time_off_extra_approval` dùng cho tin nhắn bot). Tin bot gửi riêng cho nhân viên được chuyển tiếp sang Zalo: `POST {"phone", "message"}` tới `business_discuss_bots.zalo_url` (mặc định `http://127.0.0.1:8000/send`), bật/tắt bằng `business_discuss_bots.zalo_enabled` (Tham số hệ thống). |
 | `time_off_extra_approval` | Time Off Extra Approvers | Duyệt nghỉ phép bổ sung theo loại nghỉ (bàn giao, nhiều bước duyệt, người phụ trách HR, v.v.). |
 | `hr_employee_hrm_detail` | HR Employee HRM Detail | Bổ sung các field HRM chi tiết trên tab Personal của nhân viên. |
 | `hr_employee_gate_ticket` | GateTicket | Ứng dụng phiếu cổng / gate ticket gắn HR Employee & chấm công. |
