@@ -32,6 +32,11 @@ class HrLeave(models.Model):
         compute="_compute_employee_hrm_display",
         readonly=True,
     )
+    employee_remaining_leaves_badge = fields.Char(
+        string="Quỹ phép còn lại",
+        compute="_compute_employee_hrm_display",
+        readonly=True,
+    )
 
     @api.depends("employee_id")
     def _compute_employee_hrm_display(self):
@@ -40,6 +45,11 @@ class HrLeave(models.Model):
             id_hrm = (getattr(employee, "id_hrm", None) or "").strip()
             leave.employee_id_hrm = f"ID {id_hrm}" if id_hrm else ""
             leave.employee_ma_bo_phan = (getattr(employee, "ma_bo_phan", None) or "").strip()
+            con_lai = getattr(employee, "con_lai", None)
+            if employee and con_lai is not None:
+                leave.employee_remaining_leaves_badge = _("Quỹ còn: %g ngày") % (con_lai or 0.0)
+            else:
+                leave.employee_remaining_leaves_badge = ""
 
     def _leave_reason_from_vals(self, vals):
         return (vals.get("name") or vals.get("private_name") or "").strip()

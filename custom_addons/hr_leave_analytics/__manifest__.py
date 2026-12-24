@@ -4,7 +4,7 @@
 
     "name": "HR Leave Analytics",
 
-    "version": "19.0.1.7.0",
+    "version": "19.0.1.8.0",
 
     "post_init_hook": "post_init_hook",
 

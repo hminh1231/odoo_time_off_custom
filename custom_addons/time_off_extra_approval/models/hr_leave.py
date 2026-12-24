@@ -66,6 +66,11 @@ class HolidaysRequest(models.Model):
         compute="_compute_request_calendar_days_display",
         help="Inclusive calendar days between request start and end dates.",
     )
+    employee_remaining_leaves_display = fields.Char(
+        string="Remaining leaves",
+        compute="_compute_employee_remaining_leaves_display",
+        help="Compact remaining annual leave balance badge for the form.",
+    )
 
     @api.depends("request_date_from", "request_date_to")
     def _compute_request_calendar_days_display(self):
@@ -74,7 +79,17 @@ class HolidaysRequest(models.Model):
                 leave.request_calendar_days_display = False
                 continue
             total_days = (leave.request_date_to - leave.request_date_from).days + 1
-            leave.request_calendar_days_display = _("%g %s") % (total_days, _("days"))
+            leave.request_calendar_days_display = _("%g ngày") % total_days
+
+    @api.depends("employee_id")
+    def _compute_employee_remaining_leaves_display(self):
+        for leave in self:
+            employee = leave.employee_id.sudo() if leave.employee_id else False
+            if not employee or not hasattr(employee, "con_lai"):
+                leave.employee_remaining_leaves_display = False
+                continue
+            con_lai = employee.con_lai or 0.0
+            leave.employee_remaining_leaves_display = _("Quỹ còn: %g ngày") % con_lai
 
     def _timeoff_internal_reason_text(self, vals=None, include_notes=True):
         """Return request reason for trusted server-side workflows.

@@ -1486,6 +1486,10 @@ class HrLeaveAnalyticsDashboard(models.AbstractModel):
     @api.model
 
     def get_dashboard_data(self, filters=None, detail_filters=None):
+        if "lug_visible_emp_cache" not in self.env.context:
+            return self.with_context(lug_visible_emp_cache=True).get_dashboard_data(
+                filters=filters, detail_filters=detail_filters
+            )
 
         filters = self._parse_filters(filters)
 

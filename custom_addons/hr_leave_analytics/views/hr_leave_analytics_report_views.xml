@@ -39,6 +39,8 @@
                 <filter string="Đã duyệt" name="validated" domain="[('state', '=', 'validate')]"/>
                 <filter string="Chờ duyệt" name="to_approve" domain="[('state', 'in', ('confirm', 'validate1'))]"/>
                 <separator/>
+                <filter string="Thời gian" name="filter_time" date="request_date_from" default_period="year"/>
+                <separator/>
                 <filter string="Miền Bắc" name="mien_bac" domain="[('employee_mien', '=', 'Bắc')]"/>
                 <filter string="Miền Nam" name="mien_nam" domain="[('employee_mien', '=', 'Nam')]"/>
                 <filter string="Miền ĐTT" name="mien_dtt" domain="[('employee_mien', '=', 'ĐTT')]"/>
@@ -143,6 +145,7 @@
             <pivot string="Phân tích nghỉ phép" sample="1">
                 <field name="employee_mien" type="row"/>
                 <field name="department_id" type="row"/>
+                <field name="store_group" type="row"/>
                 <field name="holiday_status_id" type="col"/>
                 <field name="number_of_days" type="measure"/>
             </pivot>
@@ -152,9 +155,9 @@
     <record id="action_hr_leave_analytics_report" model="ir.actions.act_window">
         <field name="name">Chi tiết phân tích nghỉ phép</field>
         <field name="res_model">hr.leave.analytics.report</field>
-        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_mode">pivot,graph,list</field>
         <field name="search_view_id" ref="hr_leave_analytics_report_view_search"/>
-        <field name="context">{'search_default_validated': 1}</field>
+        <field name="context">{'search_default_validated': 1, 'search_default_filter_time': 1}</field>
     </record>
 
     <record id="action_hr_leave_analytics_by_type" model="ir.actions.act_window">

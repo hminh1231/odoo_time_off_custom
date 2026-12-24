@@ -187,6 +187,10 @@ class HrLeaveHandover(models.Model):
         string="Handover status",
         compute="_compute_handover_waiting_label",
     )
+    handover_count_display = fields.Char(
+        string="Handover count",
+        compute="_compute_handover_count_display",
+    )
     handover_recipient_display = fields.Char(
         string="Work handover recipients",
         compute="_compute_handover_recipient_display",
@@ -973,6 +977,12 @@ class HrLeaveHandover(models.Model):
                 leave.handover_waiting_label = _("Quá hạn phản hồi bàn giao công việc (%s) — Cho phép duyệt đơn") % ", ".join(waiting.mapped("name"))
             else:
                 leave.handover_waiting_label = _("Đang chờ bàn giao: %s") % ", ".join(waiting.mapped("name"))
+
+    @api.depends("handover_acceptance_ids")
+    def _compute_handover_count_display(self):
+        for leave in self:
+            count = len(leave.handover_acceptance_ids)
+            leave.handover_count_display = _("%d mục") % count
 
     @api.depends("handover_employee_ids", "handover_employee_ids.name")
     def _compute_handover_recipient_display(self):

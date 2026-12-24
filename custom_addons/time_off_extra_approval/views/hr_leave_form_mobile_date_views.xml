@@ -3,11 +3,39 @@
     <record id="hr_leave_view_form_mobile_date_layout" model="ir.ui.view">
         <field name="name">hr.leave.form.mobile.date.layout</field>
         <field name="model">hr.leave</field>
+        <field name="priority">95</field>
         <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_status_id']" position="before">
+                <div class="o_hr_leave_mobile_field_header d-flex d-md-none align-items-center justify-content-between" colspan="2">
+                    <span class="o_hr_leave_mobile_field_title">
+                        <i class="fa fa-calendar o_hr_leave_blue_icon me-1" aria-hidden="true"/>
+                        Loại ngày nghỉ
+                    </span>
+                </div>
+            </xpath>
+            <xpath expr="//div[@id='full_date']/field[@name='request_date_from']" position="attributes">
+                <attribute name="options">{'end_date_field': 'request_date_to', 'always_range': '1', 'numeric': True}</attribute>
+            </xpath>
             <xpath expr="//div[@id='full_date']/div[last()]" position="replace">
-                <div class="o_hr_leave_duration_display">
+                <div class="o_hr_leave_duration_display d-none d-md-inline-flex">
                     <field name="request_calendar_days_display" readonly="1" class="w-auto"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@id='full_date']" position="inside">
+                <div class="o_hr_leave_mobile_date_header d-flex d-md-none align-items-center justify-content-between">
+                    <span class="o_hr_leave_mobile_field_title">Ngày</span>
+                    <field
+                        name="request_calendar_days_display"
+                        readonly="1"
+                        nolabel="1"
+                        class="o_hr_leave_pill_badge o_hr_leave_duration_badge"
+                        invisible="not request_calendar_days_display"
+                    />
+                </div>
+                <div class="o_hr_leave_mobile_daterange_labels d-flex d-md-none align-items-center justify-content-between">
+                    <span>Từ ngày</span>
+                    <span>Đến ngày</span>
                 </div>
             </xpath>
         </field>

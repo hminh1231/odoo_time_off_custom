@@ -33,3 +33,234 @@
         flex-shrink: 0;
     }
 }
+
+// Desktop: keep HR info block aligned cleanly above the main form group.
+@media (min-width: 768px) {
+    .o_form_view .o_hr_leave_hr_info_card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 0.65rem;
+
+        .o_hr_leave_employee_box,
+        .o_hr_leave_meta_body {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            align-items: center;
+            gap: 0.5rem;
+
+            label {
+                margin: 0;
+                font-weight: 600;
+                color: #495057;
+            }
+        }
+
+        .o_hr_leave_hr_meta_grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+    }
+}
+
+// Mobile: "THÔNG TIN NHÂN SỰ" flat white section with subtle bottom divider.
+@media (max-width: 767.98px) {
+    .modal .o_hr_leave_form .o_hr_leave_hr_info_card {
+        background: #ffffff;
+        border: none;
+        border-bottom: 1px solid #eef2f6;
+        border-radius: 0;
+        padding: 14px 16px 14px;
+        margin: 0;
+        box-shadow: none;
+
+        .o_hr_leave_hr_info_header {
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .o_hr_leave_section_kicker {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .o_hr_leave_blue_icon {
+            display: none !important;
+        }
+
+        // Mint green balance pill: "• Quỹ còn: 3 ngày"
+        .o_hr_leave_balance_pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background-color: #ecfdf5;
+            border: none;
+            color: #059669;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+
+            &::before {
+                content: "";
+                display: inline-block;
+                width: 6px;
+                height: 6px;
+                border-radius: 999px;
+                background-color: #10b981;
+                flex-shrink: 0;
+            }
+
+            span {
+                color: inherit;
+                font-weight: inherit;
+            }
+        }
+
+        // Employee row: flat layout with rounded-square avatar + stacked caption/name + ID pill
+        .o_hr_leave_employee_box {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed #eef2f6;
+            border-radius: 0;
+            padding: 0 0 12px 0;
+            margin-bottom: 10px;
+            position: relative;
+
+            .o_hr_leave_emp_caption {
+                display: block;
+                font-size: 11.5px;
+                font-weight: 500;
+                color: #94a3b8;
+                margin-bottom: 2px;
+                padding-left: 46px;
+                line-height: 1.2;
+            }
+
+            .o_hr_leave_employee_row {
+                gap: 8px;
+
+                .o_field_many2one_avatar_employee,
+                [name="employee_id"] {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: #0f172a;
+
+                    .o_avatar,
+                    .o_m2o_avatar {
+                        width: 36px !important;
+                        height: 36px !important;
+                        min-width: 36px !important;
+                        min-height: 36px !important;
+                        border-radius: 10px !important;
+                        margin-right: 10px;
+                        margin-top: -16px;
+                        overflow: hidden;
+
+                        img {
+                            width: 36px !important;
+                            height: 36px !important;
+                            max-width: 36px !important;
+                            max-height: 36px !important;
+                            border-radius: 10px !important;
+                            object-fit: cover;
+                        }
+                    }
+                }
+
+                // Soft sky-blue ID pill ("ID 10095")
+                .o_hr_leave_employee_id_hrm {
+                    margin-left: auto !important;
+                    padding: 4px 11px !important;
+                    border-radius: 999px;
+                    background-color: #eff6ff;
+                    color: #2563eb !important;
+                    font-size: 12px;
+                    font-weight: 700;
+                    line-height: 1.35;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        // 2-column flat metadata grid: "Mã bộ phận" + "Phòng ban"
+        .o_hr_leave_hr_meta_grid {
+            display: grid;
+            grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.5fr);
+            gap: 12px;
+        }
+
+        .o_hr_leave_meta_box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            min-width: 0;
+
+            .o_hr_leave_meta_icon {
+                display: none !important;
+            }
+
+            .o_hr_leave_meta_body {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+
+            label {
+                display: block;
+                font-size: 12px;
+                font-weight: 500;
+                color: #94a3b8;
+                margin-bottom: 3px;
+            }
+
+            .o_field_widget {
+                margin: 0 !important;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: #475569;
+            }
+        }
+
+        .o_hr_leave_meta_dept_code {
+            [name="employee_ma_bo_phan"].o_field_empty::after,
+            [name="employee_ma_bo_phan"]:empty::after {
+                content: "—";
+                color: #64748b;
+                font-weight: 600;
+            }
+        }
+
+        .o_hr_leave_meta_department {
+            [name="department_id"] {
+                display: block;
+                max-width: 100%;
+                padding: 0;
+                background: transparent;
+                color: #0f172a;
+                font-size: 13px;
+                font-weight: 700;
+                line-height: 1.35;
+
+                span,
+                a {
+                    color: #0f172a !important;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+}

@@ -58,7 +58,19 @@
                     <field name="handover_escalation_pick_prompt" readonly="1" nolabel="1"/>
                 </div>
                 <div class="o_handover_acceptance_group w-100 mb-2">
-                    <separator string="Bàn giao công việc"/>
+                    <div class="o_handover_section_header d-flex align-items-center justify-content-between">
+                        <div class="o_handover_title_wrap d-flex align-items-center gap-2">
+                            <i class="fa fa-users o_handover_title_icon d-md-none" aria-hidden="true"/>
+                            <separator string="Bàn giao công việc"/>
+                        </div>
+                        <field
+                            name="handover_count_display"
+                            readonly="1"
+                            nolabel="1"
+                            class="o_handover_count_badge"
+                            invisible="can_manage_handover_replacement or can_respond_handover or skip_work_handover or handover_sheet_hidden_for_viewer"
+                        />
+                    </div>
                     <field
                         name="handover_acceptance_ids"
                         nolabel="1"
@@ -70,10 +82,15 @@
                             <field
                                 name="employee_id"
                                 string="Chọn người bàn giao"
+                                placeholder="Chọn người nhận bàn giao..."
                                 options="{'no_create': True, 'no_open': True}"
                                 domain="[('id', '!=', parent.employee_id), ('user_id', '!=', False), ('id', 'not in', parent.unavailable_handover_employee_id_list or [])]"
                             />
-                            <field name="handover_work_content" string="Nội dung CV cần bàn giao"/>
+                            <field
+                                name="handover_work_content"
+                                string="Nội dung CV cần bàn giao"
+                                placeholder="Nội dung công việc bàn giao..."
+                            />
                         </list>
                     </field>
                 </div>

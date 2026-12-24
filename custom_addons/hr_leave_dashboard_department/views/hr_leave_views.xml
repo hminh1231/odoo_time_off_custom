@@ -5,38 +5,75 @@
         <field name="model">hr.leave</field>
         <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_dashboard"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='col_left']/field[@name='employee_id'][@widget='many2one_avatar_employee']" position="replace">
-                <label for="employee_id" string="Nhân viên"/>
-                <div class="o_hr_leave_employee_row">
-                    <field
-                        name="employee_id"
-                        widget="many2one_avatar_employee"
-                        readonly="1"
-                        nolabel="1"
-                        class="flex-grow-1"
-                    />
-                    <field
-                        name="employee_id_hrm"
-                        readonly="1"
-                        nolabel="1"
-                        class="text-muted o_hr_leave_employee_id_hrm"
-                    />
+            <xpath expr="//group[@name='col_left']/field[@name='employee_id'][@widget='many2one_avatar_employee']" position="replace"/>
+            <xpath expr="//group[@name='col_left']" position="before">
+                <div class="o_hr_leave_hr_info_card">
+                    <div class="o_hr_leave_hr_info_header d-flex d-md-none align-items-center justify-content-between">
+                        <span class="o_hr_leave_section_kicker">
+                            <i class="fa fa-info-circle o_hr_leave_blue_icon me-1" aria-hidden="true"/>
+                            Thông tin nhân sự
+                        </span>
+                        <field
+                            name="employee_remaining_leaves_badge"
+                            readonly="1"
+                            nolabel="1"
+                            class="o_hr_leave_balance_pill"
+                            invisible="not employee_remaining_leaves_badge"
+                        />
+                    </div>
+                    <div class="o_hr_leave_employee_box">
+                        <label for="employee_id" string="Nhân viên" class="o_hr_leave_emp_caption"/>
+                        <div class="o_hr_leave_employee_row">
+                            <field
+                                name="employee_id"
+                                widget="many2one_avatar_employee"
+                                readonly="1"
+                                nolabel="1"
+                                class="flex-grow-1"
+                            />
+                            <field
+                                name="employee_id_hrm"
+                                readonly="1"
+                                nolabel="1"
+                                class="text-muted o_hr_leave_employee_id_hrm"
+                            />
+                        </div>
+                    </div>
+                    <div class="o_hr_leave_hr_meta_grid">
+                        <div class="o_hr_leave_meta_box o_hr_leave_meta_dept_code">
+                            <i class="fa fa-briefcase o_hr_leave_meta_icon d-md-none" aria-hidden="true"/>
+                            <div class="o_hr_leave_meta_body">
+                                <label for="employee_ma_bo_phan" string="Mã bộ phận"/>
+                                <field name="employee_ma_bo_phan" readonly="1" nolabel="1"/>
+                            </div>
+                        </div>
+                        <div class="o_hr_leave_meta_box o_hr_leave_meta_department">
+                            <i class="fa fa-building-o o_hr_leave_meta_icon d-md-none" aria-hidden="true"/>
+                            <div class="o_hr_leave_meta_body">
+                                <label for="department_id" string="Phòng ban"/>
+                                <field name="department_id" readonly="1" nolabel="1"/>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <field name="employee_ma_bo_phan" readonly="1"/>
-                <field name="department_id" readonly="1"/>
             </xpath>
             <xpath expr="//field[@name='name'][@widget='text']" position="attributes">
                 <attribute name="nolabel" remove="nolabel"/>
-                <attribute name="string">Lý do</attribute>
+                <attribute name="string">Lý do nghỉ phép</attribute>
                 <attribute name="placeholder">Nhập lý do nghỉ phép...</attribute>
             </xpath>
             <xpath expr="//field[@name='supported_attachment_ids'][@widget='many2many_binary']" position="before">
-                <div class="alert alert-secondary mb-2" colspan="2" role="status" invisible="state != 'confirm'">
+                <div class="alert alert-secondary mb-2 o_hr_leave_attachment_notice" colspan="2" role="status" invisible="state != 'confirm'">
                     <span>Bắt buộc đính kèm file </span>
                     <strong>Đơn xin nghỉ phép</strong>
-                    <span> (tải mẫu </span>
-                    <a href="/hr_leave/download_leave_form_template">tại đây</a>
+                    <span> (</span>
+                    <a href="/hr_leave/download_leave_form_template">tải mẫu tại đây</a>
                     <span>).</span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='supported_attachment_ids'][@widget='many2many_binary']" position="after">
+                <div class="o_hr_leave_attachment_hint d-md-none" colspan="2" invisible="state != 'confirm'">
+                    PDF, DOCX (≤ 10MB)
                 </div>
             </xpath>
             <xpath expr="//field[@name='supported_attachment_ids'][@widget='many2many_binary']" position="attributes">

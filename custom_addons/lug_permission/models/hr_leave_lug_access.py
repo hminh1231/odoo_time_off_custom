@@ -16,6 +16,18 @@ def _lug_leave_scope_active(env):
 
 
 def _lug_visible_employee_ids(env):
+    # Dashboard báo cáo gọi rất nhiều lần trong 1 request → ghi nhớ kết quả trong request đó
+    # (chỉ khi context có lug_visible_emp_cache; các nơi khác vẫn tính lại như cũ).
+    if env.context.get("lug_visible_emp_cache"):
+        key = ("lug_visible_employee_ids", env.uid, tuple(env.companies.ids))
+        cache = env.cr.cache
+        if key not in cache:
+            cache[key] = _lug_visible_employee_ids_compute(env)
+        return list(cache[key])
+    return _lug_visible_employee_ids_compute(env)
+
+
+def _lug_visible_employee_ids_compute(env):
     user = env.user
     mixin = env["hr.employee.access.mixin"]
     visible = set(env["hr.employee.public"].with_user(user).search([]).ids)
