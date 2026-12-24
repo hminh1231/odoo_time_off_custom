@@ -7,10 +7,9 @@
         <field name="arch" type="xml">
             <xpath expr="//group[@name='col_left']/field[@name='employee_id'][@widget='many2one_avatar_employee']" position="replace"/>
             <xpath expr="//group[@name='col_left']" position="before">
-                <div class="o_hr_leave_hr_info_card">
+                <div class="o_hr_leave_hr_info_card w-100">
                     <div class="o_hr_leave_hr_info_header d-flex d-md-none align-items-center justify-content-between">
                         <span class="o_hr_leave_section_kicker">
-                            <i class="fa fa-info-circle o_hr_leave_blue_icon me-1" aria-hidden="true"/>
                             Thông tin nhân sự
                         </span>
                         <field
@@ -41,14 +40,12 @@
                     </div>
                     <div class="o_hr_leave_hr_meta_grid">
                         <div class="o_hr_leave_meta_box o_hr_leave_meta_dept_code">
-                            <i class="fa fa-briefcase o_hr_leave_meta_icon d-md-none" aria-hidden="true"/>
                             <div class="o_hr_leave_meta_body">
                                 <label for="employee_ma_bo_phan" string="Mã bộ phận"/>
                                 <field name="employee_ma_bo_phan" readonly="1" nolabel="1"/>
                             </div>
                         </div>
                         <div class="o_hr_leave_meta_box o_hr_leave_meta_department">
-                            <i class="fa fa-building-o o_hr_leave_meta_icon d-md-none" aria-hidden="true"/>
                             <div class="o_hr_leave_meta_body">
                                 <label for="department_id" string="Phòng ban"/>
                                 <field name="department_id" readonly="1" nolabel="1"/>

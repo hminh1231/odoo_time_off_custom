@@ -53,39 +53,35 @@
         border: none;
         border-bottom: 1px solid #eef2f6;
         border-radius: 0;
-        padding: 14px 16px 16px;
+        padding: 0.875rem 1rem 1rem;
         margin: 0 !important;
         box-shadow: none;
 
         .o_handover_section_header {
-            margin-bottom: 12px;
+            margin-bottom: 0.75rem;
             padding-bottom: 0;
 
-            .o_handover_title_icon {
-                display: none !important;
-            }
-
             .o_horizontal_separator {
-                font-size: 12px;
+                font-size: 0.75rem;
                 font-weight: 700;
-                letter-spacing: 0.04em;
-                color: #1e293b;
+                letter-spacing: 0.05em;
+                color: #475569;
                 text-transform: uppercase;
                 border: none !important;
                 margin: 0 !important;
                 padding: 0 !important;
             }
 
-            // Soft neutral gray pill badge ("0 mục")
+            // Soft neutral gray pill badge ("0 mục", 6.92:1 contrast)
             .o_handover_count_badge {
                 display: inline-flex;
                 align-items: center;
-                padding: 3px 10px;
+                padding: 0.25rem 0.625rem;
                 border-radius: 999px;
                 background-color: #f1f5f9;
                 border: none;
                 color: #475569;
-                font-size: 11.5px;
+                font-size: 0.75rem;
                 font-weight: 600;
                 margin: 0 !important;
             }
@@ -120,20 +116,20 @@
             // Each handover entry as a clean rounded card
             tbody tr.o_data_row {
                 display: grid;
-                grid-template-columns: 28px minmax(0, 1fr) 34px;
+                grid-template-columns: 28px minmax(0, 1fr) 44px;
                 grid-template-rows: auto auto;
-                gap: 8px;
+                gap: 0.5rem;
                 align-items: center;
                 background: #ffffff;
                 border: 1px solid #e2e8f0;
                 border-radius: 12px;
-                padding: 10px;
-                margin-bottom: 10px;
+                padding: 0.625rem;
+                margin-bottom: 0.625rem;
                 height: auto !important;
 
                 &:focus-within {
                     border-color: #c4b5fd;
-                    box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.12);
+                    box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
                 }
 
                 td {
@@ -146,99 +142,128 @@
                     vertical-align: middle;
                 }
 
-                // Vivid purple circle badge
+                // Vivid purple circle badge (7.10:1 contrast)
                 td[name="sequence"] {
                     grid-column: 1;
                     grid-row: 1;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 26px !important;
-                    height: 26px !important;
-                    min-width: 26px;
+                    width: 28px !important;
+                    height: 28px !important;
+                    min-width: 28px;
                     border-radius: 999px;
                     background: #6d28d9 !important;
                     color: #ffffff !important;
-                    font-size: 12px;
+                    font-size: 0.75rem;
                     font-weight: 700;
                     text-align: center !important;
                 }
 
-                // Colleague selector (white rounded input)
+                // Colleague selector (white rounded input, 44px hit target, 1rem prevents iOS zoom)
                 td[name="employee_id"] {
                     grid-column: 2;
                     grid-row: 1;
                     min-width: 0;
-                    font-size: 13.5px;
+                    min-height: 44px;
+                    display: flex;
+                    align-items: center;
+                    font-size: 1rem;
                     font-weight: 600;
                     color: #0f172a;
                     border: 1px solid #cbd5e1 !important;
                     border-radius: 10px;
-                    padding: 7px 10px !important;
+                    padding: 0.375rem 0.625rem !important;
                     background: #ffffff !important;
 
                     .o_input,
                     input {
                         border: none !important;
                         padding: 0 !important;
-                        font-size: 13.5px;
+                        font-size: 1rem;
                         font-weight: 600;
                         color: #0f172a;
                         background: transparent;
+
+                        &::placeholder {
+                            color: #64748b;
+                        }
                     }
                 }
 
-                // Soft pink/red rounded delete button
+                // Soft pink/red rounded delete button (44x44px hit target, 5.96:1 icon contrast)
                 td.o_list_record_remove {
                     grid-column: 3;
                     grid-row: 1;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 34px !important;
-                    height: 34px !important;
+                    width: 44px !important;
+                    height: 44px !important;
                     border-radius: 10px;
                     background-color: #fef2f2 !important;
                     border: 1px solid #fecaca !important;
 
+                    button {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 100%;
+                        height: 100%;
+                        padding: 0;
+
+                        &:focus-visible {
+                            outline: 2px solid #b91c1c;
+                            outline-offset: 2px;
+                            border-radius: 10px;
+                        }
+                    }
+
                     button,
                     .fa {
-                        color: #ef4444 !important;
-                        font-size: 14px;
+                        color: #b91c1c !important;
+                        font-size: 1rem;
                         padding: 0;
                     }
                 }
 
-                // Full-width work handover description input
+                // Full-width work handover description input (44px min-height, 1rem prevents iOS zoom)
                 td[name="handover_work_content"] {
                     grid-column: 1 / 4;
                     grid-row: 2;
                     min-width: 0;
-                    border: 1px solid #e2e8f0 !important;
+                    min-height: 44px;
+                    display: flex;
+                    align-items: center;
+                    border: 1px solid #cbd5e1 !important;
                     border-radius: 10px;
-                    padding: 8px 11px !important;
+                    padding: 0.5rem 0.6875rem !important;
                     background: #ffffff !important;
-                    font-size: 13.5px;
-                    color: #334155;
+                    font-size: 1rem;
+                    color: #0f172a;
 
                     .o_input,
                     input,
                     textarea {
                         border: none !important;
                         padding: 0 !important;
-                        font-size: 13.5px;
-                        color: #334155;
+                        font-size: 1rem;
+                        color: #0f172a;
                         background: transparent;
                         width: 100%;
+
+                        &::placeholder {
+                            color: #64748b;
+                        }
                     }
                 }
             }
 
-            // Full-width soft lavender dashed "+ Thêm một dòng" button
+            // Full-width soft lavender dashed "+ Thêm một dòng" button (6.62:1 contrast)
             tbody tr:has(.o_field_x2many_list_row_add) {
                 display: block !important;
                 width: 100% !important;
-                margin-top: 2px;
+                margin-top: 0.125rem;
 
                 td.o_field_x2many_list_row_add {
                     display: block !important;
@@ -253,19 +278,25 @@
                         align-items: center;
                         justify-content: center;
                         width: 100%;
-                        padding: 11px 12px;
+                        min-height: 44px;
+                        padding: 0.6875rem 0.75rem;
                         border: 1.5px dashed #c4b5fd;
                         border-radius: 12px;
                         background-color: #faf5ff;
                         color: #6d28d9;
-                        font-size: 14px;
+                        font-size: 0.9375rem;
                         font-weight: 700;
                         text-decoration: none;
+
+                        &:focus-visible {
+                            outline: 2px solid #6d28d9;
+                            outline-offset: 2px;
+                        }
 
                         &::before {
                             content: "+\00a0";
                             font-weight: 700;
-                            font-size: 15px;
+                            font-size: 1rem;
                             line-height: 1;
                         }
                     }
@@ -274,14 +305,14 @@
         }
     }
 
-    // Waiting handover status pill ("Đang chờ bàn giao: ...")
+    // Waiting handover status pill ("Đang chờ bàn giao: ...", 9.65:1 contrast)
     .o_hr_leave_form .alert:has([name="handover_waiting_label"]) {
         background-color: #faf5ff !important;
         border: 1px solid #ede9fe !important;
         border-radius: 12px;
-        padding: 9px 12px;
-        font-size: 13px;
+        padding: 0.625rem 0.75rem;
+        font-size: 0.875rem;
         color: #334155;
-        margin: 10px 16px !important;
+        margin: 0.625rem 1rem !important;
     }
 }

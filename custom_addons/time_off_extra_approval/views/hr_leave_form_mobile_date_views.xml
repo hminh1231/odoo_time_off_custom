@@ -9,7 +9,6 @@
             <xpath expr="//field[@name='holiday_status_id']" position="before">
                 <div class="o_hr_leave_mobile_field_header d-flex d-md-none align-items-center justify-content-between" colspan="2">
                     <span class="o_hr_leave_mobile_field_title">
-                        <i class="fa fa-calendar o_hr_leave_blue_icon me-1" aria-hidden="true"/>
                         Loại ngày nghỉ
                     </span>
                 </div>

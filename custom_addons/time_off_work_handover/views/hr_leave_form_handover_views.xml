@@ -60,7 +60,6 @@
                 <div class="o_handover_acceptance_group w-100 mb-2">
                     <div class="o_handover_section_header d-flex align-items-center justify-content-between">
                         <div class="o_handover_title_wrap d-flex align-items-center gap-2">
-                            <i class="fa fa-users o_handover_title_icon d-md-none" aria-hidden="true"/>
                             <separator string="Bàn giao công việc"/>
                         </div>
                         <field
@@ -81,7 +80,7 @@
                             <field name="sequence" string="STT" readonly="1"/>
                             <field
                                 name="employee_id"
-                                string="Chọn người bàn giao"
+                                string="Người nhận bàn giao"
                                 placeholder="Chọn người nhận bàn giao..."
                                 options="{'no_create': True, 'no_open': True}"
                                 domain="[('id', '!=', parent.employee_id), ('user_id', '!=', False), ('id', 'not in', parent.unavailable_handover_employee_id_list or [])]"

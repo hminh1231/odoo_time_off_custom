@@ -8,36 +8,29 @@
         .modal-header {
             background-color: #ffffff;
             border-bottom: 1px solid #eef2f6;
-            padding: 12px 16px;
-            gap: 8px;
+            padding: 0.75rem 1rem;
+            gap: 0.5rem;
 
             .modal-title {
                 display: inline-flex;
                 align-items: center;
                 flex: 1 1 auto;
                 min-width: 0;
-                font-size: 16px;
+                font-size: 1.0625rem;
                 font-weight: 700;
                 color: #0f172a;
             }
-        }
 
-        // Show "Tạo mới (Nháp)" pill next to title for new leave request dialogs
-        &:has(.modal-footer .o_form_button_save):not(:has(.modal-footer .btn-danger)) {
-            .modal-header .modal-title::after {
-                content: "Tạo mới (Nháp)";
-                margin-left: auto;
-                margin-right: 4px;
-                padding: 3px 11px;
-                border-radius: 999px;
-                border: 1px solid #d8b4fe;
-                background-color: #faf5ff;
-                color: #7c3aed;
-                font-size: 11.5px;
-                font-weight: 600;
-                line-height: 1.3;
-                white-space: nowrap;
-                flex-shrink: 0;
+            .btn-close {
+                min-width: 44px;
+                min-height: 44px;
+                margin: -0.5rem -0.5rem -0.5rem auto;
+                border-radius: 10px;
+
+                &:focus-visible {
+                    outline: 2px solid #6d28d9;
+                    outline-offset: 2px;
+                }
             }
         }
 
@@ -49,10 +42,10 @@
         .modal-footer {
             background-color: #ffffff;
             border-top: 1px solid #eef2f6;
-            padding: 12px 16px !important;
+            padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 0.625rem;
             justify-content: stretch;
 
             .btn {
@@ -60,57 +53,54 @@
                 min-height: 46px;
                 border-radius: 12px;
                 font-weight: 700;
-                font-size: 14.5px;
+                font-size: 0.9375rem;
                 margin: 0 !important;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 white-space: nowrap;
+
+                &:focus-visible {
+                    outline: 2px solid #6d28d9;
+                    outline-offset: 2px;
+                }
             }
 
-            // Primary vivid purple submit button with send icon
+            // Primary vivid purple submit button (7.10:1 contrast)
             .btn-primary {
-                background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+                background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
                 border: none;
                 color: #ffffff;
-                box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
-
-                &.o_form_button_save::before {
-                    font-family: FontAwesome;
-                    content: "\f1d8";
-                    margin-right: 7px;
-                    font-size: 13.5px;
-                    font-weight: 400;
-                }
+                box-shadow: 0 2px 8px rgba(109, 40, 217, 0.22);
 
                 &:hover,
                 &:active {
-                    background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+                    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
                 }
             }
 
-            // Secondary solid slate-gray cancel button
+            // Secondary quiet tinted cancel button (13.35:1 contrast, clearly subordinate to primary)
             .btn-secondary {
-                background-color: #64748b;
-                border: none;
-                color: #ffffff;
+                background-color: #f1f5f9;
+                border: 1px solid #cbd5e1;
+                color: #1e293b;
 
                 &:hover,
                 &:active {
-                    background-color: #475569;
-                    color: #ffffff;
+                    background-color: #e2e8f0;
+                    color: #0f172a;
                 }
             }
 
             .btn-danger {
                 flex: 1 1 100%;
-                min-height: 42px;
+                min-height: 44px;
                 border-radius: 12px;
             }
         }
     }
 
-    .modal .o_hr_leave_form {
+    .o_hr_leave_form {
         .o_form_sheet_bg,
         .o_form_sheet {
             background: transparent !important;
@@ -121,7 +111,7 @@
         }
 
         .o_hr_leave_content,
-        .o_hr_leave_column {
+        .o_hr_leave_column:not(.col_right) {
             padding: 0 !important;
             margin: 0 !important;
         }
@@ -132,49 +122,58 @@
             border: none;
             border-bottom: 1px solid #eef2f6;
             border-radius: 0;
-            padding: 14px 16px 16px !important;
+            padding: 0.875rem 1rem 1rem !important;
             margin: 0 !important;
             box-shadow: none;
 
-            // Hide default labels for fields that use mobile header rows or minimal placeholder
+            // Hide default labels only for fields that provide a dedicated mobile header row.
+            // Keep label[for^="name"] visible so reason stays labeled after typing.
             // Odoo appends _0/_1 suffix to label[for] in form views, so use prefix matching (^=).
             .o_wrap_label:has(label[for^="holiday_status_id"]),
-            .o_wrap_label:has(label[for^="request_date_from"]),
-            .o_wrap_label:has(label[for^="name"]) {
+            .o_wrap_label:has(label[for^="request_date_from"]) {
                 display: none !important;
+            }
+
+            .o_wrap_label:has(label[for^="name"]) {
+                grid-column: 1 / -1;
+                width: 100%;
+                margin-bottom: 0.375rem;
+
+                label {
+                    font-size: 0.875rem;
+                    font-weight: 700;
+                    color: #1e293b;
+                    margin: 0;
+                }
             }
 
             .o_hr_leave_mobile_field_header,
             .o_hr_leave_mobile_date_header {
                 grid-column: 1 / -1;
                 width: 100%;
-                gap: 8px;
-                margin-bottom: 6px;
+                gap: 0.5rem;
+                margin-bottom: 0.375rem;
             }
 
             .o_hr_leave_mobile_field_title {
                 display: inline-flex;
                 align-items: center;
-                font-size: 13.5px;
+                font-size: 0.875rem;
                 font-weight: 700;
                 color: #1e293b;
             }
 
-            .o_hr_leave_blue_icon {
-                display: none !important;
-            }
-
-            // Solid vivid purple duration pill ("3 ngày")
+            // Solid vivid purple duration pill ("3 ngày", 7.10:1 contrast)
             .o_hr_leave_duration_badge {
                 display: inline-flex;
                 align-items: center;
                 width: auto !important;
                 margin: 0 !important;
-                padding: 3px 12px;
+                padding: 0.1875rem 0.75rem;
                 border-radius: 999px;
                 background-color: #6d28d9;
                 color: #ffffff;
-                font-size: 12px;
+                font-size: 0.75rem;
                 font-weight: 700;
                 line-height: 1.3;
                 white-space: nowrap;
@@ -185,33 +184,28 @@
                 }
             }
 
-            // Leave type: soft lavender rounded box with green status dot
+            // Leave type: clean tinted rounded box without misleading decorative status dots
             .o_wrap_field:has([name="holiday_status_id"]),
             .o_wrap_input:has([name="holiday_status_id"]) {
                 grid-column: 1 / -1;
                 width: 100%;
-                margin-bottom: 14px !important;
+                margin-bottom: 0.875rem !important;
 
                 [name="holiday_status_id"] {
                     width: 100%;
+                    min-height: 44px;
                     position: relative;
                     display: flex !important;
                     flex-direction: row !important;
                     align-items: center !important;
                     background: #faf5ff;
-                    border: 1px solid #e9d5ff;
-                    border-radius: 12px;
-                    padding: 6px 12px;
+                    border: 1px solid #d8b4fe;
+                    border-radius: 10px;
+                    padding: 0.25rem 0.75rem;
 
-                    &::before {
-                        content: "";
-                        display: inline-block;
-                        width: 9px;
-                        height: 9px;
-                        border-radius: 999px;
-                        background-color: #10b981;
-                        margin-right: 10px;
-                        flex-shrink: 0;
+                    &:focus-within {
+                        border-color: #6d28d9;
+                        box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
                     }
 
                     .o_field_many2one_selection,
@@ -227,11 +221,16 @@
 
                     .o_dropdown_button {
                         position: absolute !important;
-                        right: 12px !important;
+                        right: 0.25rem !important;
                         top: 50% !important;
                         transform: translateY(-50%) !important;
+                        min-width: 44px;
+                        min-height: 44px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
                         color: #6d28d9 !important;
-                        font-size: 14px;
+                        font-size: 0.875rem;
                     }
 
                     .o_input,
@@ -239,11 +238,11 @@
                     > span {
                         flex: 1 1 auto !important;
                         width: 100% !important;
-                        font-size: 14.5px;
-                        font-weight: 700;
+                        font-size: 1rem;
+                        font-weight: 600;
                         color: #0f172a;
                         text-align: left !important;
-                        padding: 6px 26px 6px 0 !important;
+                        padding: 0.375rem 2rem 0.375rem 0 !important;
                         border: none !important;
                         border-radius: 0 !important;
                         background: transparent !important;
@@ -255,7 +254,7 @@
             .o_cell_custom:has(#full_date) {
                 grid-column: 1 / -1;
                 width: 100%;
-                margin-bottom: 14px !important;
+                margin-bottom: 0.875rem !important;
             }
 
             #full_date {
@@ -270,19 +269,19 @@
                 .o_hr_leave_mobile_date_header {
                     order: 1;
                     width: 100% !important;
-                    margin-bottom: 6px;
+                    margin-bottom: 0.375rem;
                 }
 
                 .o_hr_leave_mobile_daterange_labels {
                     order: 2;
                     width: 100% !important;
-                    padding: 0 2px 6px;
-                    font-size: 11px;
+                    padding: 0 2px 0.375rem;
+                    font-size: 0.75rem;
                     font-weight: 600;
-                    letter-spacing: 0.04em;
+                    letter-spacing: 0.03em;
                     text-transform: uppercase;
                     color: #64748b;
-                    gap: 28px;
+                    gap: 1.5rem;
 
                     > span {
                         flex: 1 1 0;
@@ -302,7 +301,7 @@
                         flex-wrap: nowrap !important;
                         align-items: center;
                         justify-content: space-between;
-                        gap: 8px !important;
+                        gap: 0.375rem !important;
                         width: 100%;
                     }
 
@@ -312,26 +311,32 @@
                         flex: 1 1 0 !important;
                         width: auto !important;
                         min-width: 0;
+                        min-height: 44px;
                         background-color: #ffffff;
                         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%236d28d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
                         background-repeat: no-repeat;
-                        background-position: right 10px center;
-                        border: 1px solid #d1d5db !important;
+                        background-position: right 0.625rem center;
+                        border: 1px solid #cbd5e1 !important;
                         border-radius: 10px !important;
-                        padding: 9px 32px 9px 12px !important;
-                        font-size: 13.5px;
-                        font-weight: 700;
+                        padding: 0.5rem 1.875rem 0.5rem 0.625rem !important;
+                        font-size: 1rem;
+                        font-weight: 600;
                         color: #0f172a;
                         text-align: left;
                         white-space: nowrap;
                         overflow: hidden;
                         text-overflow: ellipsis;
+
+                        &:focus-visible {
+                            outline: 2px solid #6d28d9;
+                            outline-offset: 2px;
+                        }
                     }
 
                     i.fa-long-arrow-right {
                         flex: 0 0 auto;
                         color: #6d28d9;
-                        font-size: 13px;
+                        font-size: 0.8125rem;
                     }
                 }
 
@@ -340,7 +345,7 @@
                 }
             }
 
-            // Reason / description field: clean minimal bottom-bordered input
+            // Reason / description field: consistent rounded border input with visible label above
             .o_wrap_field:has([name="name"]),
             .o_wrap_input:has([name="name"]) {
                 grid-column: 1 / -1;
@@ -349,23 +354,23 @@
 
                 textarea,
                 .o_input {
-                    border: none !important;
-                    border-bottom: 1.5px solid #e2e8f0 !important;
-                    border-radius: 0 !important;
-                    padding: 8px 2px !important;
-                    font-size: 14px;
+                    border: 1px solid #cbd5e1 !important;
+                    border-radius: 10px !important;
+                    padding: 0.625rem 0.75rem !important;
+                    font-size: 1rem;
+                    line-height: 1.4;
                     color: #0f172a;
-                    background: transparent !important;
-                    min-height: 40px;
+                    background: #ffffff !important;
+                    min-height: 48px;
 
                     &::placeholder {
-                        color: #94a3b8;
+                        color: #64748b;
                     }
 
                     &:focus {
-                        border-bottom-color: #6d28d9 !important;
-                        background: transparent !important;
-                        box-shadow: none !important;
+                        border-color: #6d28d9 !important;
+                        background: #ffffff !important;
+                        box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16) !important;
                     }
                 }
             }
@@ -377,12 +382,12 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            row-gap: 10px;
-            column-gap: 8px;
+            row-gap: 0.625rem;
+            column-gap: 0.5rem;
             background: #ffffff;
             border: none;
             border-radius: 0;
-            padding: 14px 16px 16px !important;
+            padding: 0.875rem 1rem 1rem !important;
             margin: 0 !important;
             box-shadow: none;
 
@@ -406,8 +411,8 @@
 
             .o_hr_leave_attachment_hint {
                 margin: 0 !important;
-                font-size: 12px;
-                color: #94a3b8;
+                font-size: 0.75rem;
+                color: #64748b;
                 white-space: nowrap;
             }
 
@@ -416,7 +421,7 @@
                 order: 3;
                 flex: 1 0 100%;
                 width: 100% !important;
-                margin: 2px 0 0 !important;
+                margin: 0.125rem 0 0 !important;
             }
 
             .o_hr_leave_attachment_notice {
@@ -424,31 +429,48 @@
                 border: none !important;
                 border-radius: 0;
                 padding: 0 !important;
-                font-size: 12.5px;
+                font-size: 0.8125rem;
                 line-height: 1.5;
-                color: #475569;
+                color: #334155;
                 margin: 0 !important;
 
                 a {
                     color: #6d28d9;
                     text-decoration: underline;
+                    text-underline-offset: 2px;
                     font-weight: 600;
+                    display: inline-block;
+                    padding: 2px 0;
+
+                    &:focus-visible {
+                        outline: 2px solid #6d28d9;
+                        outline-offset: 2px;
+                        border-radius: 4px;
+                    }
                 }
             }
 
             [name="supported_attachment_ids"] {
                 .o_attach {
+                    min-height: 44px;
+                    display: inline-flex;
+                    align-items: center;
                     background-color: #f1f5f9;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid #cbd5e1;
                     border-radius: 10px;
-                    padding: 8px 14px;
-                    font-size: 13px;
+                    padding: 0.5rem 0.875rem;
+                    font-size: 0.875rem;
                     font-weight: 600;
                     color: #1e293b;
 
+                    &:focus-visible {
+                        outline: 2px solid #6d28d9;
+                        outline-offset: 2px;
+                    }
+
                     .fa-paperclip {
-                        margin-right: 5px;
-                        color: #475569;
+                        margin-right: 0.375rem;
+                        color: #334155;
                     }
                 }
             }
@@ -459,7 +481,7 @@
     $o-hr-leave-picker-edge: calc(0.1rem + #{map-get($spacers, 1)});
     $o-hr-leave-picker-width: calc(100vw - 2 * #{$o-hr-leave-picker-edge});
 
-    .modal .o_hr_leave_form .o_datetime_picker,
+    .o_hr_leave_form .o_datetime_picker,
     body.modal-open:has(.modal .o_hr_leave_form) .o_popover.popover:has(.o_datetime_picker) .o_datetime_picker {
         --DateTimePicker__Day-template-rows: 6;
         --DateTimePicker__Day-template-columns: 7;
@@ -473,13 +495,13 @@
         overflow: hidden;
 
         .o_datetime_picker_header {
-            min-height: 2.5rem;
+            min-height: 2.75rem;
             align-items: center;
             margin-bottom: 0.1rem;
 
             .btn {
-                min-width: 2.5rem;
-                min-height: 2.5rem;
+                min-width: 2.75rem;
+                min-height: 2.75rem;
                 padding: map-get($spacers, 1);
                 font-size: 1rem;
             }
@@ -546,6 +568,33 @@
                 max-width: 100%;
             }
         }
+    }
+}
+
+@media (max-width: 767.98px) and (prefers-contrast: more) {
+    .modal:has(.o_hr_leave_form) {
+        .modal-header,
+        .modal-footer,
+        .o_inner_group:has(#full_date) {
+            border-color: #94a3b8;
+        }
+
+        .o_hr_leave_form {
+            [name="holiday_status_id"],
+            #full_date > .o_field_widget[name="request_date_from"] button.o_input,
+            #full_date > .o_field_widget[name="request_date_from"] input.o_input,
+            [name="name"] textarea,
+            [name="supported_attachment_ids"] .o_attach {
+                border-color: #475569 !important;
+            }
+        }
+    }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+    .modal:has(.o_hr_leave_form) * {
+        transition: none !important;
+        animation: none !important;
     }
 }
 
